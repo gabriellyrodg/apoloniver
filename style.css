@@ -1,0 +1,74 @@
+:root{
+  --bg:#0f1724;
+  --accent:#ff4d95;
+  --glass: rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:linear-gradient(180deg,var(--bg),#071022);
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  overflow:hidden;
+  min-height:100vh;
+  padding:24px;
+}
+.banner{
+  margin-bottom:18px;
+}
+.fadein{
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeIn 2s forwards;
+}
+.fadein.delay{
+  animation-delay:1s;
+}
+@keyframes fadeIn{
+  to{opacity:1;transform:translateY(0);}
+}
+
+.wrap{display:flex;flex-direction:column;align-items:center;}
+.polaroids{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;}
+.polaroid{
+  width:360px;
+  background:var(--glass);
+  padding:16px;
+  border-radius:12px;
+  transform:rotate(-4deg);
+  transition:.2s;
+}
+.polaroid:nth-child(2){transform:rotate(4deg);}
+.polaroid:hover{transform:scale(1.05) rotate(0deg);}
+.frame{
+  width:100%;height:640px;background:#fff;border-radius:8px;overflow:hidden;
+  border:8px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,0.3);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.story-img{width:100%;height:100%;object-fit:cover;}
+.caption{margin-top:10px;font-size:13px;opacity:0.9;}
+.btn{background:var(--accent);color:#fff;padding:8px 12px;margin-top:8px;border-radius:999px;cursor:pointer;position:relative;overflow:hidden;display:inline-block;}
+.btn input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.hint{margin-top:20px;font-size:13px;opacity:0.8;}
+.confetti{
+  position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+
+
+@media (max-width: 768px) {
+  .banner h1 { font-size: 1.5em; }
+  .banner p { font-size: 0.9em; }
+  .polaroids { flex-direction: column; align-items: center; }
+  .polaroid { width: 90%; }
+  .frame { height: 400px; }
+}
+
+@media (max-width: 480px) {
+  .banner h1 { font-size: 1.2em; }
+  .banner p { font-size: 0.8em; }
+  .polaroid { width: 95%; }
+  .frame { height: 300px; }
+}
